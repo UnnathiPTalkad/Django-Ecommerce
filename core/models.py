@@ -149,7 +149,6 @@ class Order(models.Model):
             total -= self.coupon.amount
         return total
 
-
 class BillingAddress(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL,
                              on_delete=models.CASCADE)
@@ -157,7 +156,11 @@ class BillingAddress(models.Model):
     apartment_address = models.CharField(max_length=100)
     country = CountryField(multiple=False)
     zip = models.CharField(max_length=100)
-    address_type = models.CharField(max_length=1, choices=ADDRESS_CHOICES)
+    address_type = models.CharField(
+        max_length=1, 
+        choices=ADDRESS_CHOICES, 
+        default='B'   # ⭐ FIX HERE
+    )
     default = models.BooleanField(default=False)
 
     def __str__(self):
@@ -165,6 +168,8 @@ class BillingAddress(models.Model):
 
     class Meta:
         verbose_name_plural = 'BillingAddresses'
+
+
 
 
 class Payment(models.Model):
